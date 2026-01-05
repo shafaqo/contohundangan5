@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Wedding of Diana & Ikbal | Ethereal Edition</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts: Prata (Editorial), Pinyon Script (Signature), Inter (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Pinyon+Script&family=Prata&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Swiper JS (Untuk Galeri Foto Baru) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+    <style>
+        /* --- COLOR PALETTE & VARIABLES --- */
+        :root {
+            --primary-rose: #d4a373;
+            --soft-pink: #fceceb;
+            --sage-green: #8da399;
+            --text-main: #4a4a4a;
+            --text-header: #2c2c2c;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FAFAFA;
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        .font-editorial { font-family: 'Prata', serif; }
+        .font-signature { font-family: 'Pinyon Script', cursive; }
+
+        /* --- ANIMATED BACKGROUND (FLOWERS) --- */
+        .floating-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(252, 236, 235, 0.8) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(212, 163, 115, 0.1) 0%, transparent 20%);
+        }
+        
+        .flower-ornament {
+            position: absolute; opacity: 0.6; animation: floatElement 8s ease-in-out infinite;
+        }
+        .flower-1 { top: -5%; left: -5%; width: 200px; animation-delay: 0s; }
+        .flower-2 { bottom: 10%; right: -5%; width: 180px; animation-delay: 2s; }
+        
+        @keyframes floatElement {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* --- COVER OPENING ANIMATION (CURTAIN EFFECT) --- */
+        #cover-curtain {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #fff;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: transform 1.2s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+        #cover-curtain.open { transform: translateY(-100%); }
+        
+        .cover-img-bg {
+            position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0.2;
+            mask-image: linear-gradient(to bottom, black, transparent);
+        }
+
+        /* --- CUSTOM COMPONENTS --- */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+
+        .btn-modern {
+            background-color: var(--text-header); color: white;
+            padding: 12px 30px; letter-spacing: 1px; font-size: 0.8rem; text-transform: uppercase;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+            border: 1px solid var(--text-header);
+        }
+        .btn-modern:hover { background-color: transparent; color: var(--text-header); }
+
+        /* --- PHOTO FRAMES --- */
+        .arch-frame {
+            border-radius: 150px 150px 0 0;
+            overflow: hidden; position: relative;
+            box-shadow: 10px 10px 0px var(--sage-green); /* Solid shadow style */
+            transition: transform 0.3s;
+        }
+        .arch-frame:hover { transform: translate(-5px, -5px); box-shadow: 15px 15px 0px var(--primary-rose); }
+
+        /* --- MUSIC PLAYER (MINIMALIST) --- */
+        .music-pill {
+            position: fixed; top: 20px; right: 20px; z-index: 100;
+            background: rgba(255,255,255,0.8); padding: 8px 16px; border-radius: 50px;
+            display: flex; align-items: center; gap: 8px; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); backdrop-filter: blur(5px);
+            border: 1px solid #eee; transition: all 0.3s;
+        }
+        .equalizer-bar {
+            width: 3px; background: var(--text-main); animation: equalizer 1s infinite ease-in-out;
+        }
+        .music-paused .equalizer-bar { animation-play-state: paused; height: 3px !important; }
+        .bar-1 { height: 10px; animation-delay: 0.1s; }
+        .bar-2 { height: 16px; animation-delay: 0.2s; }
+        .bar-3 { height: 8px; animation-delay: 0.3s; }
+        
+        @keyframes equalizer {
+            0%, 100% { height: 4px; }
+            50% { height: 16px; }
+        }
+
+        /* --- BANK CARD --- */
+        .atm-card {
+            background: linear-gradient(135deg, #8da399 0%, #6d857d 100%);
+            color: white; border-radius: 16px; position: relative; overflow: hidden;
+            box-shadow: 0 15px 35px rgba(141, 163, 153, 0.4);
+        }
+        .chip {
+            width: 40px; height: 30px; background: linear-gradient(135deg, #e6cfa3 0%, #d4b574 100%);
+            border-radius: 6px; margin-bottom: 20px;
+        }
+
+        /* --- NAVIGATION DOTS (RIGHT SIDE) --- */
+        .side-nav {
+            position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
+            z-index: 90; display: flex; flex-direction: column; gap: 15px; opacity: 0; transition: opacity 1s;
+        }
+        .nav-dot {
+            width: 10px; height: 10px; border-radius: 50%; background: #ccc;
+            cursor: pointer; transition: all 0.3s; position: relative;
+        }
+        .nav-dot.active { background: var(--sage-green); transform: scale(1.3); }
+        .nav-dot:hover::after {
+            content: attr(data-label); position: absolute; right: 20px; top: -5px;
+            background: var(--text-header); color: white; padding: 2px 8px; border-radius: 4px;
+            font-size: 10px; white-space: nowrap;
+        }
+
+        /* Swiper Fix */
+        .swiper-pagination-bullet-active { background-color: var(--sage-green) !important; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- AUDIO -->
+    <audio id="bg-music" loop>
+        <!-- Gunakan link lagu yang valid -->
+        <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_2492584101.mp3?filename=piano-moment-116348.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- FLOATING ELEMENTS -->
+    <div class="floating-bg">
+        <!-- SVG Flower Overlay -->
+        <img src="https://www.svgrepo.com/show/530230/flower.svg" class="flower-ornament flower-1 opacity-20 filter sepia-[.5] hue-rotate-[-30deg]">
+        <img src="https://www.svgrepo.com/show/530227/flower.svg" class="flower-ornament flower-2 opacity-20 filter sepia-[.5] hue-rotate-[-30deg]">
+    </div>
+
+    <!-- MUSIC CONTROL (Pill Shape) -->
+    <div id="music-btn" class="music-pill hidden" onclick="toggleMusic()">
+        <div class="flex gap-1 items-end h-4">
+            <div class="equalizer-bar bar-1"></div>
+            <div class="equalizer-bar bar-2"></div>
+            <div class="equalizer-bar bar-3"></div>
+        </div>
+        <span class="text-xs font-semibold tracking-wide uppercase">Music On</span>
+    </div>
+
+    <!-- SIDE NAVIGATION -->
+    <div class="side-nav hidden md:flex" id="side-nav">
+        <div class="nav-dot active" data-label="Home" onclick="scrollToSection('hero')"></div>
+        <div class="nav-dot" data-label="Couple" onclick="scrollToSection('couple')"></div>
+        <div class="nav-dot" data-label="Story" onclick="scrollToSection('story')"></div>
+        <div class="nav-dot" data-label="Event" onclick="scrollToSection('event')"></div>
+        <div class="nav-dot" data-label="Gallery" onclick="scrollToSection('gallery')"></div>
+        <div class="nav-dot" data-label="Wishes" onclick="scrollToSection('rsvp')"></div>
+    </div>
+
+    <!-- 1. COVER / WELCOME SCREEN (Style Modern Clean) -->
+    <div id="cover-curtain">
+        <img src="https://images.unsplash.com/photo-1519225468359-2996bc0108f7?q=80&w=2070&auto=format&fit=crop" class="cover-img-bg" alt="Background">
+        
+        <div class="relative z-10 text-center p-8 max-w-lg">
+            <p class="text-xs tracking-[0.4em] uppercase text-gray-500 mb-6 font-bold" data-aos="fade-down">The Wedding Invitation</p>
+            
+            <div class="border-y border-gray-300 py-8 my-4 relative">
+                <h1 class="font-editorial text-5xl md:text-6xl text-gray-800 mb-2">Diana</h1>
+                <span class="font-signature text-4xl text-[#d4a373] absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white px-2 z-10">&</span>
+                <h1 class="font-editorial text-5xl md:text-6xl text-gray-800 mt-2">Ikbal</h1>
+            </div>
+
+            <p class="font-serif italic text-gray-500 mt-6 mb-10">Kepada Yth. <br> <span id="guest-name" class="font-bold text-gray-800 text-lg not-italic">Tamu Undangan</span></p>
+
+            <button onclick="openInvitation()" class="btn-modern group">
+                <span class="relative z-10 group-hover:text-black">Buka Undangan</span>
+            </button>
+        </div>
+        
+        <div class="absolute bottom-6 text-xs text-gray-400 tracking-widest uppercase">Created with Love</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content" class="hidden opacity-0 transition-opacity duration-1000">
+        
+        <!-- HERO SECTION -->
+        <section id="hero" class="min-h-screen relative flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1511285560982-1356c11d4606?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-90" style="object-position: top;">
+                <div class="absolute inset-0 bg-white/40 backdrop-blur-[2px]"></div>
+            </div>
+
+            <div class="relative z-10 text-center p-6 mt-20">
+                <div class="glass-panel p-10 md:p-16 rounded-t-full border-b-0 inline-block shadow-2xl" data-aos="zoom-in" data-aos-duration="1500">
+                    <p class="font-signature text-4xl text-[#d4a373] mb-4">We are getting married</p>
+                    <h1 class="font-editorial text-5xl md:text-7xl text-gray-800 mb-4 leading-tight">Diana <br> <span class="text-3xl block my-2 text-gray-400 font-light">&</span> Ikbal</h1>
+                    <p class="uppercase tracking-[0.3em] text-sm font-bold text-gray-600 mt-6 border-t border-gray-400 pt-6 inline-block">18 . 01 . 2026</p>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-10 animate-bounce text-gray-600">
+                <i class="fas fa-chevron-down text-xl"></i>
+            </div>
+        </section>
+
+        <!-- QUOTE SECTION -->
+        <section class="py-20 px-6 bg-[#FAFAFA] text-center">
+            <div class="max-w-2xl mx-auto" data-aos="fade-up">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/Basmala.svg" class="h-12 mx-auto mb-8 opacity-60">
+                <p class="font-editorial text-xl md:text-2xl leading-relaxed text-gray-600 italic">
+                    "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya..."
+                </p>
+                <p class="mt-4 text-xs font-bold uppercase tracking-widest text-[#8da399]">(QS. Ar-Rum: 21)</p>
+            </div>
+        </section>
+
+        <!-- COUPLE SECTION (Asymmetrical Layout) -->
+        <section id="couple" class="py-20 px-4 md:px-10 overflow-hidden">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    
+                    <!-- Bride -->
+                    <div class="relative text-center md:text-right group" data-aos="fade-right">
+                        <div class="w-64 h-80 mx-auto md:ml-auto md:mr-0 arch-frame mb-6 relative">
+                            <img src="nikah2.png" onerror="this.src='https://images.unsplash.com/photo-1546804784-896d0dca3805?q=80&w=2069&auto=format&fit=crop'" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-editorial text-3xl text-gray-800">Nurdiana R. Hrp</h3>
+                        <p class="font-signature text-xl text-[#d4a373]">The Bride</p>
+                        <p class="text-sm text-gray-500 mt-3 leading-relaxed">Putri Bpk. Ramadhan Harahap (Alm) <br> & Ibu Sakdiah Nasution</p>
+                        <a href="#" class="text-gray-400 hover:text-[#d4a373] mt-2 inline-block transition"><i class="fab fa-instagram"></i> @tigabelasjanuari</a>
+                    </div>
+
+                    <!-- Groom -->
+                    <div class="relative text-center md:text-left md:mt-24 group" data-aos="fade-left">
+                        <div class="w-64 h-80 mx-auto md:mr-auto md:ml-0 arch-frame mb-6 relative" style="border-radius: 0 0 150px 150px; box-shadow: -10px -10px 0px var(--sage-green);">
+                            <img src="nikah1.png" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1887&auto=format&fit=crop'" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="font-editorial text-3xl text-gray-800">M. Ikbal Rambe</h3>
+                        <p class="font-signature text-xl text-[#d4a373]">The Groom</p>
+                        <p class="text-sm text-gray-500 mt-3 leading-relaxed">Putra Bpk. Tohiruddin Rambe (Alm) <br> & Ibu Nurlaila Murni Nasution</p>
+                        <a href="#" class="text-gray-400 hover:text-[#d4a373] mt-2 inline-block transition"><i class="fab fa-instagram"></i> @muhammadikbalrambe</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- LOVE STORY TIMELINE (New Feature) -->
+        <section id="story" class="py-20 bg-white relative">
+            <div class="max-w-3xl mx-auto px-6">
+                <h2 class="font-editorial text-4xl text-center mb-16">Our Journey</h2>
+                
+                <div class="relative border-l-2 border-[#8da399]/30 ml-4 md:ml-auto md:mr-auto md:w-full space-y-12 pl-8 md:pl-0">
+                    
+                    <!-- Story 1 -->
+                    <div class="relative md:flex items-center justify-between group" data-aos="fade-up">
+                        <div class="hidden md:block w-[45%] text-right pr-8">
+                            <h3 class="font-bold text-lg">Pertemuan Pertama</h3>
+                            <p class="text-sm text-gray-500">2018</p>
+                        </div>
+                        <div class="absolute -left-[41px] md:left-1/2 md:-translate-x-[9px] w-5 h-5 rounded-full bg-[#d4a373] border-4 border-white shadow-md z-10"></div>
+                        <div class="md:w-[45%] pl-0 md:pl-8">
+                            <div class="md:hidden mb-2">
+                                <h3 class="font-bold text-lg">Pertemuan Pertama</h3>
+                                <p class="text-sm text-gray-500">2018</p>
+                            </div>
+                            <p class="text-sm text-gray-600 leading-relaxed bg-[#FAFAFA] p-4 rounded-lg italic">"Kami bertemu di sebuah acara kampus, pandangan pertama yang menjadi awal segalanya."</p>
+                        </div>
+                    </div>
+
+                    <!-- Story 2 -->
+                    <div class="relative md:flex items-center justify-between group" data-aos="fade-up">
+                        <div class="md:w-[45%] text-right pr-8 hidden md:block">
+                            <p class="text-sm text-gray-600 leading-relaxed bg-[#FAFAFA] p-4 rounded-lg italic">"Setelah 5 tahun saling mengenal, Ikbal memberanikan diri untuk melamar."</p>
+                        </div>
+                        <div class="absolute -left-[41px] md:left-1/2 md:-translate-x-[9px] w-5 h-5 rounded-full bg-[#8da399] border-4 border-white shadow-md z-10"></div>
+                        <div class="md:w-[45%] pl-0 md:pl-8">
+                             <div class="md:hidden mb-2">
+                                <h3 class="font-bold text-lg">Lamaran</h3>
+                                <p class="text-sm text-gray-500">2023</p>
+                            </div>
+                             <div class="hidden md:block">
+                                <h3 class="font-bold text-lg">Lamaran</h3>
+                                <p class="text-sm text-gray-500">2023</p>
+                            </div>
+                            <div class="md:hidden">
+                                 <p class="text-sm text-gray-600 leading-relaxed bg-[#FAFAFA] p-4 rounded-lg italic">"Setelah 5 tahun saling mengenal, Ikbal memberanikan diri untuk melamar."</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT DETAIL (Horizontal Scroll Cards) -->
+        <section id="event" class="py-20 bg-[#f4f7f6]">
+            <div class="max-w-4xl mx-auto px-6 text-center">
+                <p class="font-signature text-3xl text-[#8da399] mb-2">Save The Date</p>
+                <h2 class="font-editorial text-4xl mb-10 text-gray-800">Wedding Events</h2>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Akad Card -->
+                    <div class="bg-white p-8 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] hover:-translate-y-2 transition duration-500 border-t-4 border-[#d4a373]" data-aos="flip-left">
+                        <div class="w-12 h-12 bg-[#fff5f5] rounded-full flex items-center justify-center mx-auto mb-6 text-[#d4a373]">
+                            <i class="fas fa-ring text-xl"></i>
+                        </div>
+                        <h3 class="font-editorial text-2xl mb-2">Akad Nikah</h3>
+                        <div class="h-px w-10 bg-gray-300 mx-auto my-4"></div>
+                        <p class="font-bold text-gray-800">Ahad, 18 Januari 2026</p>
+                        <p class="text-gray-500 mb-6">08.00 WIB - Selesai</p>
+                        <p class="text-sm text-gray-400 italic">"Moment sakral pengikatan janji suci"</p>
+                    </div>
+
+                    <!-- Resepsi Card -->
+                    <div class="bg-white p-8 shadow-[0_10px_40px_-15px_rgba(0,0,0,0.1)] hover:-translate-y-2 transition duration-500 border-t-4 border-[#8da399]" data-aos="flip-right">
+                        <div class="w-12 h-12 bg-[#f0f4f3] rounded-full flex items-center justify-center mx-auto mb-6 text-[#8da399]">
+                            <i class="fas fa-glass-cheers text-xl"></i>
+                        </div>
+                        <h3 class="font-editorial text-2xl mb-2">Resepsi</h3>
+                        <div class="h-px w-10 bg-gray-300 mx-auto my-4"></div>
+                        <p class="font-bold text-gray-800">Ahad, 18 Januari 2026</p>
+                        <p class="text-gray-500 mb-6">10.00 WIB - Selesai</p>
+                        <p class="text-sm text-gray-400 italic">"Perayaan kebahagiaan bersama anda"</p>
+                    </div>
+                </div>
+                
+                <!-- Location Button -->
+                <div class="mt-10" data-aos="fade-up">
+                    <p class="mb-4 text-gray-600">Jl. P. Ali Basya, Gg. Kamboja, Sigiring-Giring, Padangsidimpuan</p>
+                    <a href="https://maps.app.goo.gl/t7bgkrNbsm66m2pj9" target="_blank" class="btn-modern inline-block no-underline">
+                        Lihat Lokasi Maps
+                    </a>
+                </div>
+
+                <!-- COUNTDOWN (Minimalist) -->
+                <div class="flex justify-center gap-6 mt-16 text-center" data-aos="zoom-in">
+                    <div>
+                        <span id="days" class="font-editorial text-4xl block text-gray-800">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-gray-400">Hari</span>
+                    </div>
+                    <div class="text-2xl text-gray-300 font-light">:</div>
+                    <div>
+                        <span id="hours" class="font-editorial text-4xl block text-gray-800">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-gray-400">Jam</span>
+                    </div>
+                    <div class="text-2xl text-gray-300 font-light">:</div>
+                    <div>
+                        <span id="minutes" class="font-editorial text-4xl block text-gray-800">00</span>
+                        <span class="text-[10px] uppercase tracking-widest text-gray-400">Menit</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY SECTION (New Feature: Swiper) -->
+        <section id="gallery" class="py-20 overflow-hidden">
+            <h2 class="font-editorial text-4xl text-center mb-10">Our Moments</h2>
+            
+            <!-- Swiper -->
+            <div class="swiper mySwiper w-full px-4 md:px-20 h-[400px]">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide bg-gray-100 rounded-lg overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
+                    </div>
+                    <div class="swiper-slide bg-gray-100 rounded-lg overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1511285560982-1356c11d4606?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
+                    </div>
+                    <div class="swiper-slide bg-gray-100 rounded-lg overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?q=80&w=1888&auto=format&fit=crop" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
+                    </div>
+                    <div class="swiper-slide bg-gray-100 rounded-lg overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <!-- GIFT & RSVP SECTION (Side by Side) -->
+        <section id="rsvp" class="py-20 px-6 bg-[#2c2c2c] text-white">
+            <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16">
+                
+                <!-- Wedding Gift (ATM Card Style) -->
+                <div data-aos="fade-right">
+                    <h2 class="font-editorial text-3xl mb-8 text-[#d4a373]">Wedding Gift</h2>
+                    <p class="text-sm text-gray-400 mb-6">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika memberi adalah ungkapan tanda kasih Anda, kami menerima dengan senang hati.</p>
+                    
+                    <!-- Mandiri Card -->
+                    <div class="atm-card p-6 mb-6">
+                        <div class="flex justify-between items-start">
+                            <div class="chip"></div>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/Bank_Mandiri_logo_2016.svg" class="h-6 brightness-0 invert opacity-80">
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-xs text-gray-300 uppercase tracking-widest mb-1">Card Number</p>
+                            <p class="font-mono text-xl tracking-wider text-shadow">1330 0127 1036 4</p>
+                        </div>
+                        <div class="flex justify-between items-end mt-6">
+                            <div>
+                                <p class="text-[10px] text-gray-300 uppercase">Card Holder</p>
+                                <p class="text-sm font-bold tracking-wide">M. IKBAL RAMBE</p>
+                            </div>
+                            <button onclick="copyToClipboard('1330012710364')" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1 rounded backdrop-blur-sm transition">
+                                <i class="far fa-copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- BSI Card (Variant Color) -->
+                    <div class="atm-card p-6" style="background: linear-gradient(135deg, #d4a373 0%, #b08d6c 100%);">
+                         <div class="flex justify-between items-start">
+                            <div class="chip"></div>
+                            <span class="font-bold italic text-lg opacity-80">BSI</span>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-xs text-white/70 uppercase tracking-widest mb-1">Card Number</p>
+                            <p class="font-mono text-xl tracking-wider">7292 9942 86</p>
+                        </div>
+                        <div class="flex justify-between items-end mt-6">
+                            <div>
+                                <p class="text-[10px] text-white/70 uppercase">Card Holder</p>
+                                <p class="text-sm font-bold tracking-wide">NURDIANA R. HRP</p>
+                            </div>
+                            <button onclick="copyToClipboard('7292994286')" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1 rounded backdrop-blur-sm transition">
+                                <i class="far fa-copy"></i> Copy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RSVP Form (Minimalist Dark) -->
+                <div data-aos="fade-left">
+                    <h2 class="font-editorial text-3xl mb-8 text-[#d4a373]">Kirim Ucapan</h2>
+                    <form onsubmit="event.preventDefault(); addWish();" class="space-y-4">
+                        <div>
+                            <label class="text-xs uppercase tracking-widest text-gray-500 mb-2 block">Nama</label>
+                            <input type="text" id="senderName" class="w-full bg-[#3a3a3a] border border-[#555] rounded p-3 text-white focus:outline-none focus:border-[#d4a373] transition" placeholder="Nama Anda" required>
+                        </div>
+                        <div>
+                            <label class="text-xs uppercase tracking-widest text-gray-500 mb-2 block">Pesan</label>
+                            <textarea id="senderMsg" rows="3" class="w-full bg-[#3a3a3a] border border-[#555] rounded p-3 text-white focus:outline-none focus:border-[#d4a373] transition" placeholder="Tulis doa & ucapan..." required></textarea>
+                        </div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <select class="bg-[#3a3a3a] border border-[#555] rounded p-2 text-sm text-gray-300 focus:outline-none">
+                                <option>Hadir</option>
+                                <option>Tidak Hadir</option>
+                                <option>Masih Ragu</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-[#d4a373] text-black font-bold py-3 rounded hover:bg-[#c49363] transition uppercase tracking-widest text-sm">Kirim</button>
+                    </form>
+
+                    <!-- Wishes Display -->
+                    <div id="wishesContainer" class="mt-8 space-y-4 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
+                        <!-- Wishes will appear here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-12 bg-white text-center">
+            <h1 class="font-signature text-5xl text-gray-800 mb-4">Diana & Ikbal</h1>
+            <p class="text-xs tracking-[0.3em] uppercase text-gray-400">Terima Kasih Atas Doa & Kehadiran Anda</p>
+        </footer>
+
+    </main>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-10 left-1/2 transform -translate-x-1/2 bg-white text-gray-800 px-6 py-3 rounded shadow-xl z-[99999] transition-all duration-300 opacity-0 invisible border-l-4 border-[#8da399] flex items-center gap-3">
+        <i class="fas fa-check text-[#8da399]"></i>
+        <span class="text-sm font-semibold">Tersalin ke clipboard</span>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    
+    <script>
+        // 1. OPEN INVITATION LOGIC
+        function openInvitation() {
+            const curtain = document.getElementById('cover-curtain');
+            const mainContent = document.getElementById('main-content');
+            const musicBtn = document.getElementById('music-btn');
+            const sideNav = document.getElementById('side-nav');
+            
+            // Animasi tirai naik
+            curtain.classList.add('open');
+            
+            // Tampilkan konten utama dengan delay
+            mainContent.classList.remove('hidden');
+            setTimeout(() => {
+                mainContent.classList.remove('opacity-0');
+            }, 500);
+
+            // Play Music
+            const audio = document.getElementById('bg-music');
+            audio.play().catch(e => console.log("Audio autoplay blocked by browser"));
+            musicBtn.classList.remove('hidden');
+            
+            // Show Nav
+            setTimeout(() => {
+                sideNav.classList.remove('hidden');
+                sideNav.style.opacity = '1';
+            }, 1000);
+
+            // Init Animations
+            setTimeout(() => { AOS.refresh(); }, 500);
+        }
+
+        // 2. MUSIC CONTROL
+        function toggleMusic() {
+            const audio = document.getElementById('bg-music');
+            const btn = document.getElementById('music-btn');
+            const label = btn.querySelector('span');
+            
+            if (audio.paused) {
+                audio.play();
+                btn.classList.remove('music-paused');
+                label.innerText = "Music On";
+            } else {
+                audio.pause();
+                btn.classList.add('music-paused');
+                label.innerText = "Paused";
+            }
+        }
+
+        // 3. COPY CLIPBOARD
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.remove('opacity-0', 'invisible', 'top-10');
+                toast.classList.add('top-12'); // Slide down effect
+                
+                setTimeout(() => {
+                    toast.classList.add('opacity-0', 'invisible', 'top-10');
+                    toast.classList.remove('top-12');
+                }, 2000);
+            });
+        }
+
+        // 4. WISHES SYSTEM (Simulation)
+        function addWish() {
+            const name = document.getElementById('senderName').value;
+            const msg = document.getElementById('senderMsg').value;
+            const container = document.getElementById('wishesContainer');
+            
+            if(name && msg) {
+                const newWish = `
+                    <div class="border-b border-gray-700 pb-3 animate-fade-in-up">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h4 class="font-bold text-[#d4a373] text-sm">${name}</h4>
+                            <span class="text-[10px] text-gray-500">Just now</span>
+                        </div>
+                        <p class="text-sm text-gray-300 font-light italic">"${msg}"</p>
+                    </div>
+                `;
+                container.insertAdjacentHTML('afterbegin', newWish);
+                document.getElementById('senderName').value = '';
+                document.getElementById('senderMsg').value = '';
+            }
+        }
+
+        // 5. NAVIGATION SCROLL
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 6. COUNTDOWN TIMER
+        const countDownDate = new Date("Jan 18, 2026 08:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+            
+            if (distance > 0) {
+                document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            }
+        }, 1000);
+
+        // INIT PLUGINS
+        document.addEventListener('DOMContentLoaded', () => {
+            // URL Param for Guest Name
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestName = urlParams.get('to');
+            if (guestName) document.getElementById('guest-name').textContent = guestName;
+
+            // Init AOS
+            AOS.init({
+                once: false,
+                duration: 1000,
+                offset: 50
+            });
+
+            // Init Swiper
+            new Swiper(".mySwiper", {
+                slidesPerView: 1,
+                spaceBetween: 30,
+                loop: true,
+                autoplay: {
+                    delay: 2500,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 2,
+                    },
+                },
+            });
+        });
+    </script>
+</body>
+</html>
